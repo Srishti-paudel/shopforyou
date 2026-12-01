@@ -37,7 +37,8 @@ try {
             category_id INT NOT NULL,                    -- which category this belongs to
             name        VARCHAR(150) NOT NULL,
             price       DECIMAL(10,2) NOT NULL,          -- money: 10 digits, 2 after the point
-            stock       INT NOT NULL,                    -- how many are available
+            stock       INT NOT NULL, 
+               image    VARCHAR(255) DEFAULT NULL,                  -- how many are available
             FOREIGN KEY (category_id) REFERENCES categories(category_id)
         )
 
@@ -88,12 +89,12 @@ try {
     }
      if ($pdo->query("SELECT COUNT(*) FROM products")->fetchColumn() == 0) {
         $pdo->exec("
-            INSERT INTO products (category_id, name, price, stock) VALUES
-            (1, 'Men Cotton T-Shirt',   25.00, 50),
-            (2, 'Women Printed Top',    28.00, 60),
-            (3, 'Kids Zip-Up Hoodie',   32.00, 25),
-            (4, 'Winter Puffer Jacket', 89.00, 20),
-            (5, 'Baseball Cap',         12.00, 100)
+            INSERT INTO products (category_id, name, price, stock, image) VALUES
+            (1, 'Men Cotton T-Shirt',   25.00, 50,  'assets/images/p_img12.png'),
+            (2, 'Women Printed Top',    28.00, 60,  'assets/images/p_img1.png'),
+            (3, 'Kids Zip-Up Hoodie',   32.00, 25,  'assets/images/p_img18.png'),
+            (4, 'Winter Puffer Jacket', 89.00, 20,  'assets/images/p_img28.png'),
+            (5, 'Baseball Cap',         12.00, 100, NULL)
         ");
     }
         if ($pdo->query("SELECT COUNT(*) FROM orders")->fetchColumn() == 0) {
