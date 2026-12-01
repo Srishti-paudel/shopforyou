@@ -1,6 +1,6 @@
 <div class="footer">
 
-           <img src="images/image.png" alt="logo"/>
+           <img src="../../publicassets/images/logo.png" alt="logo"/>
     
         <div class="footer_links">
             <a href="index.html">Home</a>

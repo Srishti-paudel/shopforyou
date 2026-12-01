@@ -1,5 +1,5 @@
 <?php
-include_once 'Navbar.php'
+include_once __DIR__ . '/../src/views/Navbar.php';
 ?>
 
     <div class="container">
@@ -22,12 +22,12 @@ include_once 'Navbar.php'
 </div>
 
             <button type="submit">Register</button>
-            <p>Already have an account? <a href="login.html">Login</a></p>
+            <p>Already have an account? <a href="login.php">Login</a></p>
         </form>
     </div>
 </div>
 
 
 <?php
-include_once 'footer.php'
+include_once __DIR__ . '/../src/views/footer.php';
 ?>

@@ -13,7 +13,7 @@
 
     <div class="navbar">
         <div class="logo">
-           <img src="images/image.png" alt="shoforyou"/>
+<img src="assets/images/logo.png" alt="shopforyou"/>
         </div>
 
        

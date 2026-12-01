@@ -25,11 +25,11 @@
 
     <div class="slide-container">
       <div class="slides">
-        <img src="images/assets/p_img1.png" class="active">
-        <img src="images/assets/p_img10.png">
-        <img src="images/assets/p_img2.png">
-        <img src="images/assets/p_img3.png">
-        <img src="images/assets/p_img4.png">
+        <img src="../../public/assets/images/assets/p_img1.png" class="active">
+        <img src="../../public/assets/images/assets/p_img10.png">
+        <img src="../../public/assets/images/assets/p_img2.png">
+        <img src="../../public/assets/images/assets/p_img3.png">
+        <img src="../../public/assets/images/assets/p_img4.png">
       </div>
 
       <div class="buttons">
