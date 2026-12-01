@@ -1,5 +1,5 @@
 <?php
-include_once 'Navbar.php'
+include_once '../src/views/Navbar.php'
 ?>
     <h1>Products</h1>
     <div class="container">
@@ -111,5 +111,5 @@ include_once 'Navbar.php'
         </div>
     </div>
 <?php
-include_once 'footer.php'
+include_once '../src/views/footer.php'
 ?>
