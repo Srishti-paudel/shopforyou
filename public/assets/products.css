@@ -33,3 +33,26 @@ p{
 img{
     object-fit: cover;
 }
+/* Category links and search box above the products */
+.filter_bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 15px 20px;
+}
+.filter_bar a {
+    padding: 6px 14px;
+    border: 1px solid #333;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #333;
+}
+.filter_bar a:hover {
+    background: #333;
+    color: white;
+}
+.product_category {
+    color: gray;
+    font-size: 14px;
+}
