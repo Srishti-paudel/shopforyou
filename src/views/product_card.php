@@ -1,6 +1,6 @@
 <?php
 
-$img = !empty($p['image']) ? $p['image'] : '../../public/assets/images/logo.png';
+$img = !empty($p['image']) ? $p['image'] : 'assets/images/logo.png';
 ?>
 <div class="products">
     <img src="<?= htmlspecialchars($img) ?>" alt="<?= htmlspecialchars($p['name']) ?>" width="220" height="260">

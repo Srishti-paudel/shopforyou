@@ -21,7 +21,7 @@ class ProductRepository
    
     public function getProducts(int $categoryId = 0, string $search = ''): array
     {
-        $sql = "SELECT p.product_id, p.name, p.price, p.stock,
+        $sql = "SELECT p.product_id, p.name, p.price, p.stock, p.image ,
                        c.name AS category_name
                 FROM products p
                 JOIN categories c ON p.category_id = c.category_id

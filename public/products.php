@@ -2,7 +2,7 @@
 
 
 require_once __DIR__ . '/../src/config/db.php';                    
-require_once __DIR__ . '/../src/Repositories/ProductRepository.php';
+require_once __DIR__ . '/../src/repositories/ProductRepository.php';
 
 
 $repo       = new ProductRepository($pdo);
