@@ -18,16 +18,16 @@
 
        
         <div class="menu">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            <a href="products.html">Products</a>
+            <a href="index.php">Home</a>
+            <a href="about.php">About</a>
+            <a href="contact.php">Contact</a>
+            <a href="products.php">Products</a>
         </div>
 
       
         <div class="auth">
-            <a href="login.html">Login</a>
-            <a href="register.html">Register</a>
+            <a href="login.php">Login</a>
+            <a href="register.php">Register</a>
         </div>
       
 </div>
