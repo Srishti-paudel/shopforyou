@@ -68,7 +68,7 @@ include_once __DIR__ . '/../src/views/Navbar.php';
         </tfoot>
     </table>
 
-    <p class="note"><a href="products.php">Continue shopping</a></p>
+<p class="note"><a href="checkout.php">Proceed to checkout</a> | <a href="products.php">Continue shopping</a></p>
 
 <?php endif; ?>
 
