@@ -1,3 +1,4 @@
+<?php $base = $base ?? ''; ?>
 <div class="footer">
 
            <img src="assets/images/logo.png" alt="logo"/>

@@ -60,3 +60,8 @@
     color: #000;
 }
 .logout_form button:hover { background: rgb(113, 4, 4); color: #fff; }
+
+/* ---- Lab 4: admin dashboard ---- */
+.stat_row { display: flex; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+.stat { flex: 1; min-width: 140px; padding: 16px; border: 1px solid #ddd; text-align: center; }
+.stat span { display: block; font-size: 26px; font-weight: bold; }
