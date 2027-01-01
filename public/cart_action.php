@@ -1,26 +1,34 @@
 <?php
-// HTML for ONE product card. Expects the variable $p (one product row).
-$img = !empty($p['image']) ? $p['image'] : 'assets/images/logo.png';
+// public/cart_action.php: receives the cart buttons (add, update, remove).
+// It shows nothing: it changes the cart, then sends the visitor back.
+require_once __DIR__ . '/../src/config/db.php';
+require_once __DIR__ . '/../src/services/CartService.php';
 
-// Where to return after adding: this same page, with its category/search kept
-$back = 'products.php' . (!empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '');
-?>
-<div class="products">
-    <img src="<?= htmlspecialchars($img) ?>" alt="<?= htmlspecialchars($p['name']) ?>" width="220" height="260">
-    <p class="product_title"><?= htmlspecialchars($p['name']) ?></p>
-    <p class="product_category"><?= htmlspecialchars($p['category_name']) ?></p>
-    <p class="product_price">$<?= number_format($p['price'], 2) ?></p>
-    <p class="product_stock"><?= (int)$p['stock'] ?> in stock</p>
+$cart = new CartService($pdo);
 
-    <!-- Add to cart: a small form sent with POST to cart_action.php -->
-    <form method="post" action="cart_action.php" class="add_form">
-        <input type="hidden" name="action" value="add">
-        <input type="hidden" name="product_id" value="<?= (int)$p['product_id'] ?>">
-        <input type="hidden" name="back" value="<?= htmlspecialchars($back) ?>">
-        <?php if ((int)$p['stock'] > 0): ?>
-            <button type="submit">Add to cart</button>
-        <?php else: ?>
-            <button type="button" disabled>Out of stock</button>
-        <?php endif; ?>
-    </form>
-</div>
+// Only act on a form sent with POST (typing the address does nothing)
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action    = $_POST['action'] ?? '';
+    $productId = (int)($_POST['product_id'] ?? 0);
+    $quantity  = (int)($_POST['quantity'] ?? 1);
+
+    if ($action === 'add') {
+        $cart->add($productId, 1);
+        $_SESSION['flash'] = 'Item added to cart.';
+    } elseif ($action === 'update') {
+        $cart->update($productId, $quantity);
+        $_SESSION['flash'] = 'Cart updated.';
+    } elseif ($action === 'remove') {
+        $cart->remove($productId);
+        $_SESSION['flash'] = 'Item removed from cart.';
+    }
+}
+
+// Go back where the visitor came from. Only our own pages are allowed,
+// so nobody can use this to send a visitor to another site.
+$back = $_POST['back'] ?? 'cart.php';
+if (!preg_match('/^(products|product|cart)\.php(\?[A-Za-z0-9_=&%.+-]*)?$/', $back)) {
+    $back = 'cart.php';
+}
+header('Location: ' . $back);
+exit;

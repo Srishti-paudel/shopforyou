@@ -43,7 +43,7 @@ class CartService
             return;
         }
         $stock = $this->stockOf($productId);
-        if ($stock === null) {
+       if ($stock === null || $stock < 1)  {
             $this->remove($productId);
             return;
         }
