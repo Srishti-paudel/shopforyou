@@ -28,7 +28,9 @@ try {
             user_id       INT AUTO_INCREMENT PRIMARY KEY,  -- unique id
             username      VARCHAR(50)  NOT NULL,           -- display name
             email         VARCHAR(100) NOT NULL UNIQUE,    -- login email, no duplicates allowed
-            password_hash VARCHAR(255) NOT NULL            -- HASHED password, never plain text
+            password_hash VARCHAR(255) NOT NULL ,
+                       -- HASHED password, never plain text
+            role          ENUM('customer','admin') NOT NULL DEFAULT 'customer'
         )
     ");
      $pdo->exec("
@@ -86,6 +88,19 @@ try {
             ('shrija khanal',   'shrija@pkmc.com',   '$hash'),
             ('smrity thapa',    'smrity@pkmc.com',    '$hash')
         ");
+    }
+       
+    try {
+        $pdo->exec("ALTER TABLE users ADD COLUMN role ENUM('customer','admin') NOT NULL DEFAULT 'customer'");
+    } catch (PDOException $e) {
+        if (stripos($e->getMessage(), 'duplicate column') === false) {
+            throw $e;                                 
+        }
+    }
+
+   
+    if ($pdo->query("SELECT COUNT(*) FROM users WHERE role = 'admin'")->fetchColumn() == 0) {
+        $pdo->exec("UPDATE users SET role = 'admin' WHERE email = 'srishti@pkmc.com'");
     }
      if ($pdo->query("SELECT COUNT(*) FROM products")->fetchColumn() == 0) {
         $pdo->exec("

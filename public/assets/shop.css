@@ -1,0 +1,24 @@
+/* shop.css: styles added by the labs (linked from Navbar.php) */
+
+.page { max-width: 1100px; margin: 100px auto 40px; padding: 0 20px; }   /* space for the fixed menu */
+.note { margin: 15px 0; }
+.flash { margin: 10px 20px; padding: 10px 14px; background: #e6f4ea; border: 1px solid #9ccc9f; }
+.flash_error { background: #fdeaea; border-color: #e3a1a1; }
+
+.add_form { padding: 0 10px 12px; }
+.add_form button { width: 100%; padding: 8px; border: none; background: #333; color: white; cursor: pointer; }
+.add_form button:disabled { background: #bbb; cursor: not-allowed; }
+
+.cart_table { width: 100%; margin: 20px 0; border-collapse: collapse; }
+.cart_table th, .cart_table td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; vertical-align: middle; }
+.cart_product { display: flex; align-items: center; gap: 12px; }
+.cart_product img { object-fit: cover; }
+.qty_form { display: flex; gap: 6px; }
+.qty_form input[type="number"] { width: 64px; padding: 6px; }
+.qty_form button, .remove_btn, .btn {
+    padding: 8px 14px; border: none; background: #333; color: white;
+    cursor: pointer; text-decoration: none; display: inline-block;
+}
+.remove_btn { background: #b33; }
+.cart_total_label { text-align: right; font-weight: bold; }
+.cart_total { font-weight: bold; font-size: 18px; }

@@ -24,7 +24,7 @@ class CartService
             return;
         }
         $stock = $this->stockOf($productId);
-        if ($stock === null) {
+        if ($stock === null || $stock < 1) {
             return;                                   // product does not exist
         }
         $current = $_SESSION['cart'][$productId] ?? 0;
