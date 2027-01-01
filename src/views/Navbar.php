@@ -32,8 +32,18 @@ $cartCount = array_sum($_SESSION['cart'] ?? []);   // the number shown next to "
             <a href="<?= $base ?>cart.php">Cart (<?= (int)$cartCount ?>)</a>
         </div>
 
-        <div class="auth">
-            <a href="<?= $base ?>login.php">Login</a>
-            <a href="<?= $base ?>Register.php">Register</a>
+             <div class="auth">
+            <?php if (!empty($_SESSION['user'])): ?>
+                <span class="hello">Hello, <?= htmlspecialchars($_SESSION['user']['username']) ?></span>
+                <?php if ($_SESSION['user']['role'] === 'admin'): ?>
+                    <a href="<?= $base ?>admin/dashboard.php">Admin</a>
+                <?php endif; ?>
+                <form method="post" action="<?= $base ?>logout.php" class="logout_form">
+                    <button type="submit">Logout</button>
+                </form>
+            <?php else: ?>
+                <a href="<?= $base ?>login.php">Login</a>
+                <a href="<?= $base ?>Register.php">Register</a>
+            <?php endif; ?>
         </div>
     </div>

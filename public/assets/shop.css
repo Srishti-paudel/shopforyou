@@ -22,3 +22,41 @@
 .remove_btn { background: #b33; }
 .cart_total_label { text-align: right; font-weight: bold; }
 .cart_total { font-weight: bold; font-size: 18px; }
+
+/* ---- Lab 4: forms and messages ---- */
+.form_errors {
+    margin: 10px 0;
+    padding: 10px 14px 10px 30px;
+    background: #fdeaea;
+    border: 1px solid #e3a1a1;
+    color: #7a1f1f;
+}
+.field_error {
+    display: block;
+    color: #b33;
+    font-size: 13px;
+    min-height: 4px;
+}
+.terms_row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 4px;
+}
+.terms_row input { width: auto; margin: 0; }
+.terms_row label { margin: 0; }
+
+/* ---- Lab 4: logged-in menu ---- */
+.hello { margin-left: 10px; }
+.logout_form { display: inline; }
+.logout_form button {
+    margin-left: 10px;
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: inherit;
+    width: auto;
+    color: #000;
+}
+.logout_form button:hover { background: rgb(113, 4, 4); color: #fff; }
