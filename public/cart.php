@@ -1,23 +1,15 @@
 <?php
-// ============================================================
 // public/cart.php: Lab 3 shopping cart page
-// Shows what is in the cart, lets the visitor change quantities,
-// remove items, and shows the total price.
-// ============================================================
 require_once __DIR__ . '/../src/config/db.php';
-require_once __DIR__ . '/../src/services/cartService.php';
+require_once __DIR__ . '/../src/services/CartService.php';
 
-// ---- Logic: ask the cart for its items (this also starts the session) ----
-$cart  = new cartService($pdo);
+$cart  = new CartService($pdo);      // also starts the session
 $items = $cart->getItems();
+$total = array_sum(array_column($items, 'subtotal'));   // sum of quantity x price
 
-// Total = sum of every line's subtotal (quantity x price)
-$total = array_sum(array_column($items, 'subtotal'));
-
-// ---- Page ----
 include_once __DIR__ . '/../src/views/Navbar.php';
 ?>
-<link rel="stylesheet" href="assets/cart.css">
+<div class="page">
 
 <?php include __DIR__ . '/../src/views/flash.php'; ?>
 
@@ -26,20 +18,14 @@ include_once __DIR__ . '/../src/views/Navbar.php';
 
 <?php if (empty($items)): ?>
 
-    <p class="cart_empty">Your cart is empty.</p>
-    <p class="cart_empty"><a href="products.php">Continue shopping</a></p>
+    <p class="note">Your cart is empty.</p>
+    <p class="note"><a href="products.php">Continue shopping</a></p>
 
 <?php else: ?>
 
     <table class="cart_table">
         <thead>
-            <tr>
-                <th>Product</th>
-                <th>Price</th>
-                <th>Quantity</th>
-                <th>Subtotal</th>
-                <th></th>
-            </tr>
+            <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr>
         </thead>
         <tbody>
         <?php foreach ($items as $item): ?>
@@ -51,7 +37,7 @@ include_once __DIR__ . '/../src/views/Navbar.php';
                 </td>
                 <td>$<?= number_format($item['price'], 2) ?></td>
                 <td>
-                    <!-- Change quantity: sent with POST to cart_action.php -->
+                    <!-- Change the quantity -->
                     <form method="post" action="cart_action.php" class="qty_form">
                         <input type="hidden" name="action" value="update">
                         <input type="hidden" name="product_id" value="<?= (int)$item['product_id'] ?>">
@@ -82,10 +68,11 @@ include_once __DIR__ . '/../src/views/Navbar.php';
         </tfoot>
     </table>
 
-    <p class="cart_links"><a href="products.php">Continue shopping</a></p>
+    <p class="note"><a href="products.php">Continue shopping</a></p>
 
 <?php endif; ?>
 
+</div>
 <?php
 include_once __DIR__ . '/../src/views/footer.php';
 ?>
