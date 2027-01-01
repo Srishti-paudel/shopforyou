@@ -5,10 +5,10 @@
 // remove items, and shows the total price.
 // ============================================================
 require_once __DIR__ . '/../src/config/db.php';
-require_once __DIR__ . '/../src/services/CartService.php';
+require_once __DIR__ . '/../src/services/cartService.php';
 
 // ---- Logic: ask the cart for its items (this also starts the session) ----
-$cart  = new CartService($pdo);
+$cart  = new cartService($pdo);
 $items = $cart->getItems();
 
 // Total = sum of every line's subtotal (quantity x price)
