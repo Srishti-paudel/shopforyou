@@ -1,3 +1,4 @@
 src/config/config.php
 src/config/mail.php
 src/storage/mail.log
+vendor/

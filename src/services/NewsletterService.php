@@ -1,5 +1,5 @@
 <?php
-// Logic tier: sign someone up and send the welcome email.
+
 require_once __DIR__ . '/../helpers.php';
 require_once __DIR__ . '/../repositories/SubscriberRepository.php';
 require_once __DIR__ . '/Mailer.php';
@@ -15,8 +15,7 @@ class NewsletterService
         $this->mailer      = $mailer;
     }
 
-    // Returns one of: 'subscribed', 'exists', 'invalid', 'mail_failed'
-    // ('mail_failed' still means the address was saved; only the welcome email did not go out)
+    
     public function subscribe(string $email): string
     {
         $email = strtolower(trim($email));

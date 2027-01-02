@@ -30,24 +30,21 @@ class SmtpMailer implements MailerInterface
 {
     private array $config;
     private bool $ready;
-
     public function __construct(array $config)
     {
         $this->config = $config;
-        // PHPMailer is copied into src/lib/PHPMailer/src (see below)
-        $dir = __DIR__ . '/../lib/PHPMailer/src/';
-        $this->ready = is_file($dir . 'Exception.php') && is_file($dir . 'PHPMailer.php') && is_file($dir . 'SMTP.php');
+        // Composer installs PHPMailer into the project's vendor/ folder
+        $autoload    = __DIR__ . '/../../vendor/autoload.php';
+        $this->ready = is_file($autoload);
         if ($this->ready) {
-            require_once $dir . 'Exception.php';
-            require_once $dir . 'PHPMailer.php';
-            require_once $dir . 'SMTP.php';
+            require_once $autoload;
         }
     }
 
     public function send(string $to, string $subject, string $html): bool
     {
         if (!$this->ready) {
-            error_log('Mailer: PHPMailer files not found in src/lib/PHPMailer/src');
+                      error_log('Mailer: vendor/autoload.php not found. Run: composer install');
             return false;                                      // the page then shows "could not be sent"
         }
         $mail = new PHPMailer\PHPMailer\PHPMailer(true);       // true = throw exceptions
