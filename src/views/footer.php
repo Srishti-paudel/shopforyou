@@ -1,13 +1,14 @@
 <?php $base = $base ?? ''; ?>
+<?php include __DIR__ . '/newsletter_box.php'; ?>
 <div class="footer">
 
-           <img src="assets/images/logo.png" alt="logo"/>
+           <img src="<?= $base ?>assets/images/logo.png" alt="logo"/>
     
         <div class="footer_links">
-            <a href="index.php">Home</a>
+            <a href="<?= $base ?>index.php">Home</a>
             <a href="about.php">About</a>
             <a href="contact.php">Contact</a>
-            <a href="products.php">Products</a>
+            <a href="<?= $base ?>products.php">Products</a>
         </div>
       
     
