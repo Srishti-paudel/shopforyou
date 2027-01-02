@@ -102,6 +102,14 @@ try {
     if ($pdo->query("SELECT COUNT(*) FROM users WHERE role = 'admin'")->fetchColumn() == 0) {
         $pdo->exec("UPDATE users SET role = 'admin' WHERE email = 'srishti@pkmc.com'");
     }
+        
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+            subscriber_id INT AUTO_INCREMENT PRIMARY KEY,
+            email         VARCHAR(100) NOT NULL UNIQUE,         -- one row per address
+            subscribed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    ");
      if ($pdo->query("SELECT COUNT(*) FROM products")->fetchColumn() == 0) {
         $pdo->exec("
             INSERT INTO products (category_id, name, price, stock, image) VALUES
